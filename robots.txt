@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hirence-jpg.github.io/Hirence/sitemap.xml
