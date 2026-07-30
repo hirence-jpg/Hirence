@@ -36,3 +36,37 @@ const observer = new IntersectionObserver((entries) => {
 });
 
 counters.forEach(counter => observer.observe(counter));
+
+// EmailJS Initialize
+emailjs.init({
+    publicKey: "6KlBUCEsAr7zhbFwJ",
+});
+
+// Contact Form
+const contactForm = document.getElementById("contact-form");
+
+if (contactForm) {
+    contactForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        emailjs.sendForm(
+            "service_dlpk9vj",
+            "template_jr85ius",
+            this
+        )
+        .then(() => {
+            alert("Thank you! Your message has been sent successfully.");
+            contactForm.reset();
+        })
+        .catch((error) => {
+            alert("Failed to send your enquiry.");
+            console.error(error);
+        });
+    });
+}
+
+// AOS Animation
+AOS.init({
+    duration: 1000,
+    once: true,
+});
